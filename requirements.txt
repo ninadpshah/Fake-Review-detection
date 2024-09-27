@@ -7,3 +7,6 @@ nltk>=3.8.0
 wordcloud>=1.9.0
 textblob>=0.17.0
 textstat>=0.7.3
+catboost>=1.2.0
+lightgbm>=3.3.0
+xgboost>=1.7.0

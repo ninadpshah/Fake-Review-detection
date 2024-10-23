@@ -1,6 +1,77 @@
-# Fake Review Detection
+# Fake Review Detection Using Machine Learning
 
-Benchmarking machine learning classifiers for spotting fake reviews on Amazon and Yelp.
+[![Python](https://img.shields.io/badge/Python-3.10-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![scikit-learn](https://img.shields.io/badge/scikit--learn-1.3-F7931E?logo=scikit-learn&logoColor=white)](https://scikit-learn.org/)
+[![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white)](https://jupyter.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Course project for Data Mining. Two datasets, two different feature strategies:
-raw text on Amazon, engineered sentiment and readability signals on Yelp.
+A comparative study of **16 machine learning classifiers** for detecting fake reviews on Amazon and Yelp, achieving up to **90.2% accuracy** on Amazon data and **89.7% accuracy** on Yelp data through engineered features including sentiment analysis, readability scoring, and behavioral signals.
+
+---
+
+## Table of Contents
+
+- [Overview](#overview)
+- [Key Results](#key-results)
+- [Datasets](#datasets)
+- [Feature Engineering](#feature-engineering)
+- [Models Evaluated](#models-evaluated)
+- [Project Structure](#project-structure)
+- [Getting Started](#getting-started)
+- [Methodology](#methodology)
+- [Skills Demonstrated](#skills-demonstrated)
+
+---
+
+## Overview
+
+Online reviews move purchasing decisions, which makes them worth faking and therefore worth detecting. This project benchmarks 16 classifiers on two real-world datasets (Amazon and Yelp) to separate genuine reviews from fraudulent ones, and compares what the two datasets reward: raw text features on Amazon, engineered behavioural and readability signals on Yelp.
+
+The pipeline covers the full data science workflow:
+
+1. **Exploratory Data Analysis** -- distribution analysis, correlation matrices, word clouds
+2. **Feature Engineering** -- sentiment scores (VADER), readability metrics (Flesch Reading Ease), behavioral features
+3. **Model Training & Comparison** -- 15-16 classifiers including ensemble methods and gradient boosting
+4. **Evaluation & Visualization** -- ROC curves, confusion matrices, precision-recall curves, calibration plots
+
+---
+
+## Key Results
+
+### Amazon Dataset -- Text-Based Classification
+
+| Rank | Model | Accuracy | Precision | Recall | F1 Score | ROC AUC |
+|------|-------|----------|-----------|--------|----------|---------|
+| 1 | **Logistic Regression** | **90.21%** | 0.902 | 0.902 | 0.902 | 0.968 |
+| 2 | SGD Classifier | 89.85% | 0.899 | 0.898 | 0.898 | -- |
+| 3 | Extra Trees | 89.35% | 0.896 | 0.894 | 0.893 | 0.966 |
+| 4 | CatBoost | 89.09% | 0.891 | 0.891 | 0.891 | 0.962 |
+| 5 | LightGBM | 88.46% | 0.885 | 0.885 | 0.885 | 0.958 |
+
+### Yelp Dataset -- Behavioral Feature Classification
+
+| Rank | Model | Accuracy | Precision | Recall | F1 Score | ROC AUC |
+|------|-------|----------|-----------|--------|----------|---------|
+| 1 | **LinearSVC** | **89.70%** | 0.897 | 1.000 | 0.946 | -- |
+| 2 | Random Forest | 89.65% | 0.901 | 0.994 | 0.945 | 0.764 |
+| 3 | LightGBM | 89.58% | 0.900 | 0.995 | 0.945 | 0.764 |
+| 4 | AdaBoost | 89.58% | 0.900 | 0.994 | 0.945 | 0.765 |
+| 5 | CatBoost | 89.15% | 0.898 | 0.992 | 0.943 | 0.771 |
+
+---
+
+## Datasets
+
+### Amazon Fake Reviews Dataset
+- **Size:** ~40,000 reviews
+- **Features:** `category`, `rating`, `text_` (review text), `label`
+- **Class balance:** Approximately balanced (50/50 fake vs. genuine)
+- **Source:** [Kaggle - Fake Reviews Dataset](https://www.kaggle.com/datasets)
+
+### Yelp Fake Reviews Dataset
+- **Size:** 20,000 reviews
+- **Features:** 15 columns including user behavior, product metadata, and review text
+- **Class balance:** Imbalanced (~89.6% genuine, ~10.4% fake)
+- **Source:** Academic research dataset
+
+---

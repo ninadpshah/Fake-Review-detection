@@ -75,3 +75,43 @@ The pipeline covers the full data science workflow:
 - **Source:** Academic research dataset
 
 ---
+
+## Feature Engineering
+
+### Text Features (Amazon)
+- **Bag-of-Words** via `CountVectorizer` for text representation
+- **Sentiment polarity** using NLTK VADER compound scores
+- **Text length** distribution analysis
+
+### Behavioral & Linguistic Features (Yelp)
+
+| Feature | Description |
+|---------|-------------|
+| `RATING` | Individual review rating (1-5) |
+| `AVERAGE_RATING` | Product's average rating |
+| `TOTAL_PRODUCT_REVIEWS` | Number of reviews for the product |
+| `REVIEW_LENGTH` | Character count of the review |
+| `SAME_DATE_MULTIPLE_REVIEWS` | Whether the user posted multiple reviews on the same day |
+| `READABILITY_FRE` | Flesch Reading Ease score |
+| `AVERAGE_USER_REVIEW_LENGTH` | Average length of all reviews by the user |
+| `TOTAL_USER_REVIEWS` | Total number of reviews by the user |
+| `SENTIMENT_SCORE` | VADER compound sentiment score |
+
+---
+
+## Models Evaluated
+
+**Classical ML:**
+Logistic Regression, Ridge Classifier, SGD Classifier, Multinomial Naive Bayes, Bernoulli Naive Bayes, K-Nearest Neighbors, SVM (LinearSVC, SVC)
+
+**Tree-Based:**
+Decision Tree, Extra Tree, Random Forest, Extra Trees
+
+**Ensemble & Boosting:**
+AdaBoost, Bagging, XGBoost, LightGBM, CatBoost
+
+Each model is evaluated with: **Accuracy, Precision, Recall, F1 Score, ROC AUC**
+
+Visualizations generated per model: **ROC Curve, Confusion Matrix, Precision-Recall Curve, Calibration Curve**
+
+---

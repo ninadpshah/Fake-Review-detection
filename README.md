@@ -115,3 +115,47 @@ Each model is evaluated with: **Accuracy, Precision, Recall, F1 Score, ROC AUC**
 Visualizations generated per model: **ROC Curve, Confusion Matrix, Precision-Recall Curve, Calibration Curve**
 
 ---
+
+## Project Structure
+
+```
+Fake-Review-detection/
+|
+|-- Amazon_Fake_Reviews_Traditional.ipynb   # ML pipeline for Amazon reviews (15 models)
+|-- Data_Visualization_Amazon.ipynb         # EDA & visualizations for Amazon dataset
+|-- Yelp_Fake_Reviews.ipynb                 # Full pipeline for Yelp reviews (16 models)
+|-- DM_Final_Report.pdf                     # Detailed project report
+|-- requirements.txt                        # Python dependencies
+|-- README.md
+```
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+- Python 3.8+
+- Jupyter Notebook or Google Colab
+
+### Installation
+
+```bash
+git clone https://github.com/ninadpshah/Fake-Review-detection.git
+cd Fake-Review-detection
+pip install -r requirements.txt
+```
+
+### Running the Notebooks
+
+The notebooks are designed to run in **Google Colab** with data loaded from Google Drive. To run locally:
+
+1. Download the datasets and place them in a `data/` directory
+2. Update the file paths in each notebook to point to your local data
+3. Launch Jupyter and open any notebook:
+
+```bash
+jupyter notebook
+```
+
+---

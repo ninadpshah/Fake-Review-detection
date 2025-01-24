@@ -159,3 +159,45 @@ jupyter notebook
 ```
 
 ---
+
+## Methodology
+
+```
+Raw Data --> Data Cleaning --> EDA & Visualization --> Feature Engineering
+    --> Train/Test Split (80/20) --> Model Training (16 classifiers)
+    --> Evaluation (Accuracy, Precision, Recall, F1, ROC AUC)
+    --> Visualization (ROC, Confusion Matrix, PR Curve, Calibration)
+```
+
+### Amazon Pipeline
+1. Load and encode labels
+2. Vectorize review text using `CountVectorizer`
+3. Train 15 classifiers on text features
+4. Evaluate and compare all models
+
+### Yelp Pipeline
+1. Load data, map labels, drop irrelevant columns
+2. Compute sentiment scores (VADER) and readability (Flesch Reading Ease)
+3. Preprocess text (lowercase, remove special characters, tokenize)
+4. Scale features with `MinMaxScaler`
+5. Train 16 classifiers on 9 engineered features
+6. Evaluate with ROC curves, confusion matrices, and per-metric comparisons
+
+---
+
+## Skills Demonstrated
+
+| Area | Details |
+|------|---------|
+| **Machine Learning** | Classification, model selection, hyperparameter comparison across 16 algorithms |
+| **NLP** | Sentiment analysis (VADER), text preprocessing, tokenization, bag-of-words, word clouds |
+| **Data Analysis** | EDA, feature engineering, correlation analysis, statistical profiling |
+| **Data Visualization** | matplotlib, seaborn -- ROC curves, confusion matrices, heatmaps, word clouds, radial charts |
+| **Python** | pandas, NumPy, scikit-learn, XGBoost, LightGBM, CatBoost, NLTK, textstat |
+| **Evaluation** | ROC AUC, precision-recall tradeoffs, calibration analysis, multi-metric benchmarking |
+
+---
+
+## License
+
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
